@@ -5,3 +5,6 @@ Blob SDK upgraded for consistent private reads; optimistic concurrency preserved
 
 ## 0.2.1
 Replaces ETag overwrites with immutable numbered private state revisions. Reads newest revision, uses create-only atomic conflict detection and retries, falls back to original state for migration. Fixed isolated storage fixture checks multiple writes and concurrency. Full snapshots are a beta-only compromise: storage grows with writes; migrate to a transactional database before broader use. Existing accounts, sessions and VAPID keys are preserved. No new services or paid plans.
+
+## 0.2.2
+Independent photo and poll slots per group, lazy migration of legacy round, typed round ID on actions. Photo drafts survive camera visibility changes and rendering, preview plus gallery and camera, image decoder fallback, progressive compression, explicit upload progress and retry. Existing storage and push keys unchanged. Isolated game-state regression fixture tests parallel rounds and persistence, not physical camera hardware.
