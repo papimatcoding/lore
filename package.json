@@ -1,10 +1,11 @@
 {
   "name": "lore-social",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@vercel/blob": "2.3.0",
-    "web-push": "3.6.7"
+    "@vercel/blob": "2.8.2",
+    "web-push": "3.6.7",
+    "@vercel/functions": "3.11.3"
   }
 }
