@@ -1,1 +1,2 @@
-# lore
+# Lore v0.1 · Private beta
+Mobile-first PWA with nickname/password accounts, private invite-code groups, photo mystery and custom polls. Web Push uses actual VAPID subscriptions and server-side delivery. Vercel Blob private storage is isolated from other apps. No secrets in repository. Vercel build: node scripts/build.mjs. Production requires a private Blob store connected as BLOB_READ_WRITE_TOKEN. Manual rounds are intentional for initial testing; automated random schedules, password recovery, account deletion, full rate limiting and production-scale database are not yet implemented. Use only with a small trusted group. iOS requires Add to Home Screen and notification permission from installed app. No guarantee that OS will deliver notifications.

@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import path from 'node:path'; // Generate valid PNG icons with no external tooling.
+import {deflateSync} from 'node:zlib';
+const crc=(b)=>{let c=0xffffffff;for(const x of b){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0};
+function chunk(type,data){const t=Buffer.from(type),n=Buffer.alloc(4),v=Buffer.alloc(4);n.writeUInt32BE(data.length);v.writeUInt32BE(crc(Buffer.concat([t,data])));return Buffer.concat([n,t,data,v])}
+for(const s of [192,512]){let raw=Buffer.alloc((s*4+1)*s);for(let y=0;y<s;y++)for(let x=0;x<s;x++){const i=y*(s*4+1)+1+x*4;const a=x/s,b=y/s;let col=[57,37,96,255];if((a>.26&&a<.39&&b>.23&&b<.73)||(a>.26&&a<.67&&b>.60&&b<.73))col=[255,228,144,255];if((a-.72)**2+(b-.27)**2<.007)col=[255,116,112,255];raw.set(col,i)}let h=Buffer.alloc(13);h.writeUInt32BE(s,0);h.writeUInt32BE(s,4);h[8]=8;h[9]=6;fs.writeFileSync(path.join('public','icon-'+s+'.png'),Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',h),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));}
