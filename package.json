@@ -1,10 +1,10 @@
 {
   "name": "rumble-chess",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "test": "node tests/rules.js",
+    "test": "node tests/rules.js && node tests/rumble.js",
     "build": "node scripts/build.mjs"
   }
 }

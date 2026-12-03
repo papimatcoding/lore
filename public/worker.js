@@ -1,1 +1,1 @@
-import {choose} from './bot.js';self.onmessage=e=>{const {state,level,token}=e.data;try{self.postMessage({token,move:choose(state,level,1100)})}catch(e){self.postMessage({token,error:e.message})}};
+import {choose} from './bot.js';import {chooseRumble} from './rumble.js';self.onmessage=e=>{const {state,level,token}=e.data;try{self.postMessage({token,move:state.rumble?chooseRumble(state,level,1100):choose(state,level,1100)})}catch(e){self.postMessage({token,error:e.message})}};
