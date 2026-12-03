@@ -1,0 +1,1 @@
+import {choose} from './bot.js';self.onmessage=e=>{const {state,level,token}=e.data;try{self.postMessage({token,move:choose(state,level,1100)})}catch(e){self.postMessage({token,error:e.message})}};
