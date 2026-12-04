@@ -5,3 +5,6 @@ Six one-use cards; 3 starting mana each, +1 at subsequent own turns, cap 10. A c
 
 ## 0.3 Royal Arena
 Compact viewport-based arena with responsive landscape layout, full history dialog and last two actions, separate lobby, updated warm board and original shaded SVG pieces, new knight logo and PNG install icons. Sniper requires a tracked prior pawn movement, including artillery pawns. The laboratory explicitly seeds an already-moved sniper pawn. Service worker precaches a versioned shell, checks every minute and on foreground/online, activates from lobby, and avoids automatic reload during a game. Cross-device multiplayer and king archetypes not added. No data migration needed: match state is in memory. Installed icon refresh depends on OS. Existing Vercel project/domain reused.
+
+## 0.4 Card Cycle
+Four-card hand, independent shuffled six-card queues, next-card preview; used card goes to back, normal moves do not rotate. Lab guarantees selected card. Mana hidden from opposing UI, hidden powers show generic log; bot still sees full state. FX module animates slides, projectile, winged jump, summons, fire and trap impacts; cancellation token prevents stale jobs, reduced-motion fallback and toggleable synthesized sounds. Balance not finalized; repeatable artillery and inferno require playtests. No backend or paid assets.
